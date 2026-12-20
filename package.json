@@ -1,0 +1,23 @@
+{
+  "name": "ieee-utp-2027",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Microsite interactivo de scrollytelling para la propuesta de gestión IEEE UTP 2027",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^6.0.2",
+    "astro": "^5.16.0",
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.20",
+    "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.3"
+  }
+}

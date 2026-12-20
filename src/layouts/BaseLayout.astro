@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Elecciones IEEE UTP 2027 — Menos discurso. Más entregables.',
+  description = 'Propuesta de gestión IEEE Student Branch UTP 2027: 06 comités operativos, 02 congresos presenciales, 04 bootcamps (16 semanas), 02 hackathons, 03 sedes y redes PRN/PBBN.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="bg-base text-slate-100 antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050811" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+
+    <!-- OpenGraph / WhatsApp mobile preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="IEEE Student Branch UTP — Plan 2027" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Elecciones IEEE UTP 2027 — Menos discurso. Más entregables." />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Google Fonts: Space Grotesk (Display), DM Sans (Body), IBM Plex Mono (Data) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-base text-slate-100 selection:bg-accent/20 selection:text-accent">
+    <!-- Top global scroll progress line (composite-only scaleX) -->
+    <div
+      aria-hidden="true"
+      class="fixed inset-x-0 top-0 z-50 h-[2px] bg-white/[0.06] pointer-events-none"
+    >
+      <div
+        id="global-scroll-progress"
+        class="h-full w-full origin-left scale-x-0 bg-accent"
+      ></div>
+    </div>
+
+    <slot />
+  </body>
+</html>

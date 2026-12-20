@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #050811;
+  --bg-surface: #0b1221;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --accent: #00d4ff;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  background-color: var(--bg-base);
+  color: #f8fafc;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-base);
+  overflow-x: hidden;
+}
+
+/* Lenis recommended base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Atmospheric SaaS hero lighting (deep slate + restrained cyan, zero purple neon) */
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 68% 48% at 50% -4%, rgba(0, 212, 255, 0.14), transparent 72%),
+    radial-gradient(ellipse 46% 36% at 50% 42%, rgba(14, 165, 233, 0.08), transparent 70%),
+    linear-gradient(180deg, #050811 0%, #070d1b 55%, #050811 100%);
+}
+
+/* 3D perspective stage for SaaS decorative cards & badges */
+.stage-3d {
+  perspective: 1200px;
+}
+
+.glass-3d-card {
+  position: relative;
+  transform-style: preserve-3d;
+  background: linear-gradient(
+    155deg,
+    rgba(19, 31, 56, 0.72) 0%,
+    rgba(9, 15, 29, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 212, 255, 0.08),
+    0 24px 48px -18px rgba(0, 0, 0, 0.72),
+    0 2px 12px rgba(0, 212, 255, 0.06);
+  transition:
+    transform 320ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+}
+
+.glass-3d-card:hover {
+  border-color: rgba(0, 212, 255, 0.34);
+}
+
+/* Elevated SaaS glass surface for interactive workbench */
+.saas-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 23, 42, 0.86) 0%,
+    rgba(8, 13, 25, 0.94) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 28px 60px -24px rgba(0, 0, 0, 0.75);
+}
+
+/* Subtle photo zoom on hover (composite-only) */
+.photo-zoom {
+  transition: transform 550ms var(--ease-out);
+}
+
+.group:hover .photo-zoom {
+  transform: scale(1.03);
+}
+
+/* Tactile press feedback (emil-design-eng) */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Hero progressive reveal word container */
+.hero-word-stage {
+  display: inline-block;
+  perspective: 700px;
+}
+
+/* Visible accessible focus */
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-3d-card,
+  .photo-zoom,
+  .btn-tactile {
+    transition: none;
+  }
+  .group:hover .photo-zoom {
+    transform: none;
+  }
+}
